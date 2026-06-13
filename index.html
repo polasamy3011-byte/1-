@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة بلبل لمبادئ القانون التفاعلية</title>
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #131c2e;
+            --bg-nav-active: linear-gradient(135deg, #ec4899, #8b5cf6);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #a78bfa;
+            --cyan: #22d3ee;
+            --pink: #f43f5e;
+            --green: #34d399;
+            --correct-bg: rgba(52, 211, 153, 0.12);
+            --correct-border: #10b981;
+            --wrong-bg: rgba(244, 63, 94, 0.12);
+            --wrong-border: #f43f5e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .hero-banner {
+            text-align: center;
+            background: linear-gradient(135deg, #1e1b4b, #0f172a);
+            border: 2px solid #3b82f6;
+            padding: 30px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner h1 { 
+            margin: 0; 
+            font-size: 2.3rem; 
+            background: linear-gradient(to left, #22d3ee, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900; 
+        }
+
+        .signature-tag {
+            display: inline-block;
+            margin-top: 15px;
+            background: rgba(236, 72, 153, 0.2);
+            border: 1px solid #ec4899;
+            color: #f472b6;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .nav-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--text-muted);
+            padding: 18px 10px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-card:hover, .nav-card.active {
+            color: #fff;
+            background: var(--bg-nav-active);
+            border-color: transparent;
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .main-panel {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            max-width: 1050px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .main-panel.active { display: block; }
+
+        .map-tabs-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .map-tab-btn {
+            background: #1e293b;
+            border: 1px solid #475569;
+            color: #cbd5e1;
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            flex: 1;
+            min-width: 180px;
+            transition: all 0.2s;
+        }
+
+        .map-tab-btn.active-map-tab {
+            background: #8b5cf6;
+            color: white;
+            border-color: #a78bfa;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .map-content-view {
+            background: #0f172a;
+            border: 2px dashed #475569;
+            border-radius: 16px;
+            padding: 25px;
+            display: none;
+        }
+
+        .map-content-view.active-view {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+
+        .map-box {
+            background: var(--bg-card);
+            border-right: 4px solid var(--cyan);
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+        .map-box strong { color: var(--cyan); font-size: 1.1rem; }
+        .map-box p { margin: 8px 0 0 0; color: #cbd5e1; line-height: 1.7; text-align: justify; }
+
+        .text-block h2 { color: var(--cyan); font-size: 1.8rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; }
+        .text-block h3 { color: var(--pink); font-size: 1.4rem; margin-top: 30px; background: rgba(244, 63, 94, 0.08); padding: 10px 15px; border-radius: 10px; }
+        .text-block h4 { color: var(--green); font-size: 1.2rem; margin-top: 20px; }
+        .text-block p { line-height: 1.8; font-size: 1.15rem; color: #e2e8f0; text-align: justify; }
+        .text-block li { margin-bottom: 10px; font-size: 1.1rem; color: #cbd5e1; }
+
+        .engine-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0f172a;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .question-box {
+            background: #0f172a;
+            border-right: 6px solid var(--primary);
+            padding: 25px;
+            border-radius: 16px;
+            font-size: 1.25rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        .choices-grid { display: flex; flex-direction: column; gap: 12px; }
+        .choice-item {
+            background: #1e293b;
+            border: 2px solid #334155;
+            color: var(--text-main);
+            padding: 16px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: right;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+        .choice-item:hover:not([disabled]) { border-color: var(--primary); background: #334155; transform: translateX(-4px); }
+        .choice-item.correct-choice { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; color: var(--green) !important; font-weight: bold; }
+        .choice-item.wrong-choice { background-color: var(--wrong-bg) !important; border-color: var(--wrong-border) !important; color: var(--pink) !important; }
+        
+        .explanation-panel {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            display: none;
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+        .explanation-panel.correct { background-color: var(--correct-bg); color: var(--green); border: 1px solid var(--correct-border); display: block; }
+        .explanation-panel.wrong { background-color: var(--wrong-bg); color: var(--pink); border: 1px solid var(--wrong-border); display: block; }
+        
+        .action-container { text-align: left; margin-top: 25px; }
+        .control-btn {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .control-btn:hover { opacity: 0.9; }
+
+        .dashboard-score {
+            display: flex;
+            justify-content: space-around;
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .score-box { text-align: center; font-size: 1rem; }
+        .score-num { font-size: 1.6rem; font-weight: 800; color: var(--cyan); }
+        .score-num.red { color: var(--pink); }
+
+        .deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .deck-card { height: 230px; perspective: 1000px; cursor: pointer; }
+        .deck-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.5s; transform-style: preserve-3d; }
+        .deck-card.flipped .deck-inner { transform: rotateY(180deg); }
+        .deck-front, .deck-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 25px; box-sizing: border-box; border-radius: 16px; font-size: 1.15rem; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .deck-front { background: linear-gradient(135deg, #1e293b, #334155); color: var(--cyan); border: 1px solid rgba(255,255,255,0.05); }
+        .deck-back { background: #6d28d9; color: white; transform: rotateY(180deg); font-size: 1.05rem; font-weight: normal; line-height: 1.6; text-align: justify; }
+
+        @media (max-width: 768px) {
+            .nav-grid { grid-template-columns: 1fr 1fr; }
+            .hero-banner h1 { font-size: 1.7rem; }
+        }
+    
+        .secret-popup {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+        }
+
+        .secret-box {
+            background: linear-gradient(135deg,#1e1b4b,#0f172a);
+            border: 2px solid #8b5cf6;
+            border-radius: 24px;
+            padding: 35px;
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .secret-box h2 { color:#22d3ee; }
+        .secret-box .phone {
+            font-size:2rem;
+            color:#34d399;
+            font-weight:bold;
+            margin:20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-banner">
+        <h1>🏛️ الموسوعة التفاعلية لهندسة مبادئ القانون</h1>
+        <div class="signature-tag" onclick="showBelbolSecret()" style="cursor:pointer;">🔥 عمايل اخوكم بلبل 🔥</div>
+    </div>
+
+    <div class="nav-grid">
+        <div class="nav-card active" onclick="triggerPanel('story-panel')">📖 المتن الحكواتي الكامل</div>
+        <div class="nav-card" onclick="triggerPanel('map-panel')">🗺️ الخرائط التفاعلية للمحطات</div>
+        <div class="nav-card" onclick="triggerPanel('cases-panel'); initEngine('cases')">⚖️ الدائرة القضائية (5 مسائل)</div>
+        <div class="nav-card" onclick="triggerPanel('mcq-panel'); initEngine('mcq')">📝 بنك الـ اختياري</div>
+        <div class="nav-card" onclick="triggerPanel('tf-panel'); initEngine('tf')">✅ بنك الـ صح/غلط</div>
+        <div class="nav-card" onclick="triggerPanel('deck-panel')">🃏 بطاقات الذاكرة</div>
+    </div>
+
+    <div id="story-panel" class="main-panel active text-block">
+        <p><h2>المتن التفسيري بنسخته الكاملة والمبسطة (كأنها حكاية)</h2>
+        <p>بص يا سيدي، هبسطلك "مبادئ القانون" دي كأننا بنحكي حكاية، عشان تثبت في دماغك وما تطلعش خالص. ركز في الـ 4 محطات دول بالتفصيل دون أي اختصار:</p>
+        <h3>المحطة الأولى: يعني إيه قانون؟ وليه عاملينه؟</h3>
+        <p>القانون ده شوية قواعد بتمشينا كلنا عشان ما ناكلش بعض. والهدف الأسمى مش مجرد تنظيم؛ بل هو تحقيق الأمان الفردي أولاً، والعدالة الاجتماعية ثانياً، واستقرار المعاملات ثالثاً، بالإضافة إلى خدمة الأنظمة السياسية والاقتصادية للدولة لتسير الأمور في مسار مخطط ومستقر.</p>
+        <p>القاعدة القانونية دي ليها "ستايل" (خصائص) جوهري لازم تفهمه:</p>
+        <ul>
+            <li><strong>قاعدة سلوك اجتماعي:</strong> يعني معمولة للبشر اللي عايشين مع بعض في مجتمع منظم، مش للواحد وهو لوحده في البيت. والقانون هنا بيهتم بـ السلوك الخارجي المنظور فقط؛ النية والضمير الداخلي لا يعاقب عليها القانون طالما ظلت حبيسة الصدر، لكنها لو اقترنت بفعل مادي خارجي (زي النية في القتل العمد مع سبق الإصرار والترصد) هنا يتدخل القانون فوراً ويشدد العقوبة. كما أنها قاعدة تقويمية وليست تقريرية، هدفها تعديل سلوك البشر وتوجيهه.</li>
+            <li><strong>عامة ومجردة:</strong> يعني بتمشي على الكل دون تمييز بالأسماء، مش معمولة عشان "حمو" ولا "زيد"، أي حد تنطبق عليه الشروط بيمشي عليه الكلام. والعمومية والتجريد لا تعنيان تطبيق القاعدة على جميع أفراد الشعب بالضرورة؛ فقد تنطبق على طائفة معينة كالمحامين أو الأطباء، بل وقد تنطبق على "شخص واحد" بصفته ومنصبه وليس باسمه (مثل رئيس الجمهورية أو رئيس مجلس الوزراء)، وتظل قاعدة عامة ومجردة. أما إذا فقدت التجريد وصدرت لشخص بعينه (مثل قرار تعيين موظف معين في وظيفة) فهذا يعتبر قراراً إدارياً وليس قانوناً.</li>
+            <li><strong>ملزمة ومقترنة بجزاء (دي أهم واحدة):</strong> يعني اللي مش هيسمع الكلام هياخد على دماغه بـ "الجزاء" المادي الدنيوي الذي توقعه السلطة العامة قهراً وبقوة القانون لضمان هيبة الدولة واستقرار المجتمع.</li>
+        </ul>
+        <h3>المحطة الثانية: أنواع الـ "علقة" (الجزاء)</h3>
+        <p>لو خالفت القانون، الدولة بتتدخل وتعاقبك بجزاء "دنيوي" (محسوس في الدنيا ومش مؤجل للآخرة) وتوقعه السلطة العامة (النيابة والمحاكم)، والأصل أنه لا يجوز للشخص اقتضاء حقه بيده وإلا سادت الفوضى، واستثناءً يسمح القانون باقتضاء الحق باليد في حالتين فقط: (الدفاع الشرعي عن النفس والمال بشروطه، وحق الحبس كحبس الميكانيكي للسيارة حتى يستوفي أجره).</p>
+        <p>وأنواع الجزاءات هي:</p>
+        <ul>
+            <li><strong>جزاء جنائي:</strong> ده للأفعال الخطيرة جداً (الجرائم) وينقسم حسب جسامته إلى: جنايات (عقوبتها الإعدام، السجن المؤبد، السجن المشدد، أو السجن)، وجنح (عقوبتها الحبس والغرامة التي تزيد عن مائة جنيه)، ومخالفات (عقوبتها الغرامة البسيطة فقط).</li>
+            <li><strong>جزاء مدني:</strong> ده بتاع الفلوس والمصالح الخاصة، وينقسم إلى: تنفيذ عيني (إجبارك على الوفاء بنفس التزامك الأصلي)، أو تنفيذ بمقابل (التعويض المالي) عند استحالة التنفيذ العيني، أو البطلان وهو إعدام التصرف القانوني المخالف واعتباره كأنه لم يكن وإعادة الأطراف للحالة التي كانوا عليها قبل التعاقد.</li>
+            <li><strong>جزاء إداري (تأديبي):</strong> ده للموظفين العموميين الذين يخالفون واجبات الوظيفة (يبدأ من لفت النظر، الخصم من المرتب، تأخير الترقية، الوقف عن العمل، وصولاً للرفد والفصل النهائي).</li>
+            <li><strong>جزاء سياسي:</strong> يحدث عند مخالفة الدستور، مثل قيام البرلمان بسحب الثقة من الحكومة، أو حل رئيس الجمهورية للبرلمان، أو تحرك الرأي العام بالاضطرابات والتظاهر السلمي.</li>
+        </ul>
+        <h3>المحطة الثالثة: القوانين بتيجي منين؟ (المصادر)</h3>
+        <p>عندنا طريقين أساسيين وجوهريين بنجيب منهم القوانين الرسمية في مصر:</p>
+        <h4>1. التشريع (المصدر المكتوب)</h4>
+        <p>وضع القواعد القانونية في نصوص مكتوبة بواسطة السلطة المختصة. ميزته الكبرى أنه واضح، محدد، سريع الصدور، ويوحد القانون في الدولة؛ وعيبه أنه قد يأتي جامداً "ناشفاً" ولا يلاحق التطور المتسارع لمشاكل الناس.</p>
+        <ul>
+            <li><strong>درجات التدرج التشريعي:</strong> الدستور في قمة الهرم (البابا الكبير)، يليه التشريع العادي (القوانين الصادرة عن البرلمان)، وفي القاعدة اللوائح (وتصدر من السلطة التنفيذية وتنقسم إلى: لوائح تنفيذية لتسهيل تنفيذ القانون، ولوائح تنظيمية لإنشاء وترتيب المرافق العامة، ولوائح الضبط لحفظ الأمن والصحة العامة).</li>
+            <li><strong>حالة الضرورة (المادة 156 من الدستور):</strong> استثناءً، إذا كان البرلمان غائباً وحدثت كارثة أو ظروف طارئة، يجوز لرئيس الجمهورية إصدار قرارات بقوانين، بشرط عرضها على البرلمان الجديد خلال 15 يوماً من تاريخ انعقاده، فإذا لم تُعرض أو عُرضت ورُفضت، زال أثرها بأثر رجعي من يوم صدورها، إلا إذا اعتمد المجلس نفاذها في الفترة السابقة وسوى آثارها.</li>
+            <li><strong>مراحل ولادة التشريع:</strong> الاقتراح والفحص، ثم المناقشة والتصويت (مادة مادة بأغلبية الحاضرين)، ثم الإصدار (توقيع رئيس الجمهورية خلال 30 يوماً)، وأخيراً النشر في الجريدة الرسمية خلال 15 يوماً ليصبح نافذاً بعد 30 يوماً من النشر، وهنا لا يُعذر أحد بجهله بالقانون إلا في حالة القوة القاهرة المطلقة كالغزو والاحتلال الذي يقطع الاتصال بالجريدة الرسمية.</li>
+        </ul>
+        <h4>2. العرف (المصدر الرسمي غير المكتوب)</h4>
+        <p>اعتياد الناس على سلوك معين في مسألة معينة لزمن طويل حتى يتولد لديهم الاعتقاد بأن هذا السلوك أصبح ملزماً ومن يخالفه يعاقب.</p>
+        <p><strong>شروطه الجوهرية:</strong> ركن مادي (أن يكون قديماً، عاماً، مستقراً يطرد الناس عليه)، وركن معنوي (شعور بالإلزام النفسي والقانوني)، والشرط الأهم ألا يخالف التشريع أو النظام العام والآداب (لذا فإن عادات الثأر أو تقديم الرشوة لا يمكن أن تصبح عرفاً لأنها تخالف النظام العام). والقاضي ملزم بتطبيقه من تلقاء نفسه وتراقبه في ذلك محكمة النقض.</p>
+        <h3>المحطة الرابعة: أنت "أهليتك" إيه؟ (تقدر تبيع وتشتري؟)</h3>
+        <p>الأهلية هي صلاحية الشخص لصدور التصرفات القانونية منه على وجه يعتد به القانون، وترتبط ارتباطاً وثيقاً بسن الشخص وعقله، وتنقسم أطوار عمر الإنسان إلى ثلاثة مراحل:</p>
+        <ul>
+            <li><strong>من يوم ما تتولد لحد سن 7 سنين (صبي غير مميز):</strong> هذا الشخص منعدم الأهلية تماماً ("زيرو" أهلية)، وجميع تصرفاته المالية (سواء كانت يبيع، يشتري، يهب، يتبرع) باطلة بطلاناً مطلقاً بنسبة 100% ولا ترتب أي أثر، حتى لو كانت نافعة له.</li>
+            <li><strong>من 7 سنين لحد بلوغ 21 سنة (صبي مميز - ناقص الأهلية):</strong>
+                <ul><li>التصرفات النافعة نفعاً محضاً (الهبة والهدية والوصية): صحيحة 100%.</li><li>التصرفات الضارة ضرراً محضاً (التبرع والهبة بلا مقابل): باطلة بطلاناً مطلقاً.</li><li>التصرفات الدائرة بين النفع والضرر (البيع والشراء والإيجار): قابلة للإبطال لمصلحته.</li></ul>
+                <p><strong>رخص سنية مستثناة:</strong> سمح القانون لمن بلغ 14 سنة بعقد عمله، ومن بلغ 16 سنة بالتصرف في أجر عمله وكسبه، ومن بلغ 18 سنة بالوصية أو إدارة أمواله بإذن المحكمة للتجربة.</p>
+            </li>
+            <li><strong>من 21 سنة وأنت طالع (كامل الأهلية):</strong> أنت كده البريمو، شخصيتك القانونية كاملة وتصرفاتك نافذة وصحيحة بالكامل، ما دام عقلك في راسك وخالياً من عوارض الأهلية (كالجنون والعته اللذان يعدمان الأهلية، أو السفه والغفلة اللذان يجعلانه في حكم ناقص الأهلية).</li>
+        </ul>
+        <h3>الخلاصة الكبرى</h3>
+        <p>القانون نظام، والجزاء عصاية، والتشريع كتاب، والأهلية سن وعقل.</p>
+        <p>طالما هضمت هذه التفاصيل التشريحية، فأنت جاهز لدخول الامتحان وحصد الامتياز! 🎯</p>
+    </div>
+
+    <!-- PANEL 2: INTERACTIVE MAP FOR EACH STATION -->
+    <div id="map-panel" class="main-panel">
+        <h2 style="margin-bottom: 25px;">🗺️ الخرائط الفكرية التفاعلية للمحطات (اختر المحطة لفتح تفكيكها التشريحي)</h2>
+        
+        <div class="map-tabs-container">
+            <button class="map-tab-btn active-map-tab" onclick="switchMapTab('map-st1', this)">📍 المحطة I: القانون وخصائصه</button>
+            <button class="map-tab-btn" onclick="switchMapTab('map-st2', this)">📍 المحطة II: أنواع الجزاءات</button>
+            <button class="map-tab-btn" onclick="switchMapTab('map-st3', this)">📍 المحطة III: مصادر التشريع</button>
+            <button class="map-tab-btn" onclick="switchMapTab('map-st4', this)">📍 المحطة IV: الأهلية ومراحلها</button>
+            <button class="map-tab-btn" onclick="switchMapTab('map-st5', this)">📍 المحطة V: المسائل الـ 5 التطبيقية</button>
+        </div>
+
+        <div id="map-st1" class="map-content-view active-view">
+            <div class="map-box">
+                <strong>أ. معيار السلوك الخارجي والنية الكامنة بالتفصيل:</strong>
+                <p>الأصل الثابت أن القانون يضبط السلوك الخارجي المادي للبشر فقط ولا يحاسب على الضمائر أو النوايا الداخلية طالما بقيت دفينة. ولكن الاستثناء الجوهري يتجلى في أن المشرع يعتد بالنية الداخلية ويعاقب عليها فوراً إذا اقترنت بسلوك مادي خارجي يترجمها؛ مثال ذلك في القانون الجنائي: نية القتل العمد إذا اقترنت بسبق الإصرار والترصد (وهو تفكير هادئ ومسبق للجريمة) فإنها تغير وصف العقوبة وتشددها وجوباً.</p>
+            </div>
+            <div class="map-box">
+                <strong>ب. التجريد والعمومية وتصنيف القرارات الإدارية:</strong>
+                <p>التجريد صفة ملازمة للقاعدة عند الصياغة بنصها على شروط مجردة، والعمومية صفة تظهر عند التطبيق الفعال على كل من استوفى الشروط. تظل القاعدة القانونية عامة ومجردة حتى لو كانت تنطبق على شخص واحد في الدولة بشرط أن يخاطبه القانون بصفته ومنصبه (كقانون يحدد صلاحيات رئيس الجمهورية أو رئيس مجلس الوزراء)، أما إذا صدرت الورقة القانونية موجهة إلى شخص معين بذاته واسمه الحقيقي (كقرار تعيين مواطن في وظيفة) فإنها تفقد صفة التجريد وتتحول من قانون إلى قرار إداري فردي.</p>
+            </div>
+        </div>
+
+        <div id="map-st2" class="map-content-view">
+            <div class="map-box">
+                <strong>أ. حظر اقتضاء الحق باليد والاستثناءات الحصرية:</strong>
+                <p>الأصل العام في القانون هو حظر اقتضاء الأفراد لحقوقهم بأنفسهم وبأيديهم منعاً لسيادة الفوضى والهمجية، ويجب اللجوء للقضاء والدولة لتوقيع الجزاء. غير أن المشرع وضع استثناءين حصرين وضيقين للغاية يُسمح فيهما بحماية الحق باليد: الاستثناء الأول هو (الدفاع الشرعي عن النفس أو المال بشروطه)؛ والاستثناء الثاني هو (حق الحبس القانوني للعين) كحق الميكانيكي في حبس السيارة تحت يده بشكل مشروع حتى يستوفي كامل أجره المتفق عليه.</p>
+            </div>
+            <div class="map-box">
+                <strong>ب. فرز المحاكم واختصاصاتها القيمية:</strong>
+                <p>تختص المحاكم الجزائية (قاضٍ فرد) بنظر القضايا المدنية والتجارية الصغيرة التي لا تتجاوز قيمتها الإجمالية 200 ألف جنيه مصري، ويكون حكم هذا القاضي الفرد نهائياً وانتهائياً (غير قابل للاستئناف) إذا كانت قيمة الدعوى المرفوعة لا تتجاوز 30 ألف جنيه مصري. وتأتي المحاكم الابتدائية الكلية لتنظر فيما فوق ذلك.</p>
+            </div>
+        </div>
+
+        <div id="map-st3" class="map-content-view">
+            <div class="map-box">
+                <strong>أ. مادة 156 من الدستور (تشريع الضرورة لرئيس الجمهورية):</strong>
+                <p>تمنح المادة 156 من الدستور رخصة استثنائية لرئيس الجمهورية لإصدار قرارات لها قوة القانون في حالة غيبة مجلس النواب بشرط طروء حادث مستعجل وأمر طارئ لا يحتمل التأخير أبداً. وتضع هذه المادة قيداً زمنيًا صارمًا؛ حيث يجب عرض هذه القرارات بقوانين ومناقشتها وإقرارها من مجلس النواب خلال مدة لا تتجاوز 15 يوماً من تاريخ انعقاد المجلس الجديد. فإذا لم تُعرض، أو عُرضت ولم يقرها المجلس، يزول أثرها القانوني بأثر رجعي من تاريخ صدورها كأن لم تكن، إلا إذا اعتمد المجلس نفاذها في الفترة السابقة وسوى آثارها.</p>
+            </div>
+            <div class="map-box">
+                <strong>ب. نفاذ التشريع ومبدأ عدم الاعتذار بالجهل بالقانون:</strong>
+                <p>يصبح التشريع نافذاً وملزماً لجميع المخاطبين به بلا استثناء فور نشره في الجريدة الرسمية للدولة ومرور المدة المحددة بنص القانون (وهي 30 يوماً كأصل عام بعد النشر الذي يتم خلال 15 يوماً من الإصدار). وبمجرد تمام النشر وانقضاء المدة يطبق مبدأ (عدم جواز الاعتذار بالجهل بالقانون). والاستثناء الوحيد المقبول تضييقاً هو (القوة القاهرة المطلقة) كالغزو والاحتلال العسكري الأجنبي الذي يمنع وصول الجريدة الرسمية.</p>
+            </div>
+        </div>
+
+        <div id="map-st4" class="map-content-view">
+            <div class="map-box">
+                <strong>أ. عوارض الأهلية وعناصر غياب العقل:</strong>
+                <p>تنقسم إلى نوعين: 1. عوارض تعدم العقل تماماً وتجعل الشخص فاقداً للأهلية كلياً كالصبي غير المميز وتصرفاته باطلة بطلاناً مطلقاً، وهي (الجنون) وهو زوال العقل والتمييز، و(العته). 2. عوارض تنقص الأهلية ولا تعدم العقل بل تضعفه، وتجعل صاحبها كالصبي المميز وتخضع تصرفاته المالية للإبطال لمصلحته، وهي (السفه) وهو تبذير المال على غير مقتضى العقل، و(الغفلة) وهي طيبة قلب زائدة تجعل الشخص يسهل خداعه في المعاملات المالية.</p>
+            </div>
+            <div class="map-box">
+                <strong>ب. الرخص السنية المستثنائية في الأهلية:</strong>
+                <p>سمح القانون عيناً وتسهيلاً للروابط الحياتية ببعض الاستثناءات السنية المحددة: لمن بلغ 14 سنة بعقد عمله، ومن بلغ 16 سنة بالتصرف في أجر عمله وكسبه الناشئ عن جهده الشخصي، ومن بلغ 18 سنة بالوصية أو إدارة أمواله بإذن المحكمة للتجربة والاختبار قبل بلوغ سن الرشد الـ 21.</p>
+            </div>
+        </div>
+
+        <div id="map-st5" class="map-content-view">
+            <div class="map-box">
+                <strong>أ. تفكيك وهندسة المسائل القضائية الـ 5:</strong>
+                <p>تتكون هذه المحطة من خمسة محاور ارتكازية رئيسية تقيس قدرة الطالب الفورية على فرز العوارض والأعمار والرخص السنية، والتعامل مع حالات التعسف في استعمال الحق، وحالات غرق السفن وهلاك المفقودين، بالإضافة إلى آليات الطعن وبطلان القوانين المخالفة للدستور أو المرفوضة برلمانياً.</p>
+            </div>
+            <div class="map-box">
+                <strong>ب. آلية الفرز والتقييم الذكي:</strong>
+                <p>تعتمد هندسة الأسئلة على وضع الخيارات المتشابهة لتشجيع العقل على استدعاء التفاصيل الجوهرية (مثل الفارق الدقيق بين رخص سن الـ 16 في أجر العمل والبيع المطلق للتركات الثابتة)، مع توفير تعقيب فوري حكواتي يرسخ القاعدة القانونية مباشرة بعد اختيار الحل.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL 3: CASES -->
+    <div id="cases-panel" class="main-panel">
+        <div class="engine-header">
+            <span>⚖️ الدائرة القضائية العالية</span>
+            <span id="cases-progress">...</span>
+        </div>
+        <div class="question-box" id="cases-text">...</div>
+        <div class="choices-grid" id="cases-options"></div>
+        <div class="explanation-panel" id="cases-feedback"></div>
+        <div class="action-container"><button class="control-btn" id="cases-next" onclick="stepEngine('cases')">القضية التالية ➔</button></div>
+        <div class="dashboard-score">
+            <div class="score-box">الحكم الصائب: <span id="cases-score-correct" class="score-num">0</span></div>
+            <div class="score-box">الحكم الخاطئ: <span id="cases-score-wrong" class="score-num red">0</span></div>
+        </div>
+    </div>
+
+    <!-- PANEL 4: MCQ -->
+    <div id="mcq-panel" class="main-panel">
+        <div class="engine-header">
+            <span>📝 بنك الاختبارات المتطور (40 سؤالاً)</span>
+            <span id="mcq-progress">...</span>
+        </div>
+        <div class="question-box" id="mcq-text">...</div>
+        <div class="choices-grid" id="mcq-options"></div>
+        <div class="explanation-panel" id="mcq-feedback"></div>
+        <div class="action-container"><button class="control-btn" id="mcq-next" onclick="stepEngine('mcq')">السؤال التالي ➔</button></div>
+        <div class="dashboard-score">
+            <div class="score-box">إجابة صحيحة: <span id="mcq-score-correct" class="score-num">0</span></div>
+            <div class="score-box">إجابة خاطئة: <span id="mcq-score-wrong" class="score-num red">0</span></div>
+        </div>
+    </div>
+
+    <!-- PANEL 5: TF -->
+    <div id="tf-panel" class="main-panel">
+        <div class="engine-header">
+            <span>✅ بنك التقييم السريع (21 سؤالاً)</span>
+            <span id="tf-progress">...</span>
+        </div>
+        <div class="question-box" id="tf-text">...</div>
+        <div class="choices-grid" id="tf-options"></div>
+        <div class="explanation-panel" id="tf-feedback"></div>
+        <div class="action-container"><button class="control-btn" id="tf-next" onclick="stepEngine('tf')">السؤال التالي ➔</button></div>
+        <div class="dashboard-score">
+            <div class="score-box">صواب: <span id="tf-score-correct" class="score-num">0</span></div>
+            <div class="score-box">خطأ: <span id="tf-score-wrong" class="score-num red">0</span></div>
+        </div>
+    </div>
+
+    <!-- PANEL 6: CARDS -->
+    <div id="deck-panel" class="main-panel">
+        <h2 style="margin-bottom: 30px;">🃏 بطاقات الاستدعاء الذكي للمصطلحات المعقدة</h2>
+        <div class="deck-grid">
+            <div class="deck-card" onclick="flipCard(this)"><div class="deck-inner"><div class="deck-front">📜 الرهن الرسمي المعماري</div><div class="deck-back">عقد شكلي لا ينعقد قانوناً إلا بتوثيقه رسمياً أمام الموظف العام بالشهر العقاري، يقع على العقارات فقط، ولا تنتقل حيازته للدائن المرتهن بل تظل بيد المدين الراهن.</div></div></div>
+            <div class="deck-card" onclick="flipCard(this)"><div class="deck-inner"><div class="deck-front">🤝 الرهن الحيازي التبادلي</div><div class="deck-back">عقد رضائي ينعقد بمجرد توافق الإرادتين دون حاجة لشكليات معقدة، ويتميز بوقوعه على العقار والمنقول معاً، ويشترط فيه نقل الحيازة الفعلية للعين إلى يد الدائن لضمان استيفاء الدين.</div></div></div>
+            <div class="deck-card" onclick="flipCard(this)"><div class="deck-inner"><div class="deck-front">👶 وضعية الحمل المستكن</div><div class="deck-back">هو الجنين الملازم لرحم أمه، يمتلك شخصية قانونية تقديرية ناقصة؛ حيث يكتسب الحقوق النافعة محضاً كالميراث والوصية وثبوت النسب، دون تحميله بأي التزامات مالية، بشرط ولادته حياً.</div></div></div>
+            <div class="deck-card" onclick="flipCard(this)"><div class="deck-inner"><div class="deck-front">🛑 نظرية التعسف مادة 5</div><div class="deck-back">يصبح استعمال الحق غيراً مشروعاً إذا توفرت نية محض الإضرار بالغير، أو كانت المنفعة تافهة جداً مقارنة بالضرر الجسيم الواقع على الآخرين، أو كانت المصلحة المراد تحقيقها غير مشروعة.</div></div></div>
+        </div>
+    </div>
+
+    <script>
+        function triggerPanel(panelId) {
+            document.querySelectorAll('.main-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-card').forEach(c => c.classList.remove('active'));
+            document.getElementById(panelId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function switchMapTab(tabId, btnElement) {
+            document.querySelectorAll('.map-content-view').forEach(view => view.classList.remove('active-view'));
+            document.querySelectorAll('.map-tab-btn').forEach(btn => btn.classList.remove('active-map-tab'));
+            document.getElementById(tabId).classList.add('active-view');
+            btnElement.classList.add('active-map-tab');
+        }
+
+        function flipCard(card) { card.classList.toggle('flipped'); }
+
+        const centralBank = {
+            cases: [
+                {
+                    text: "قضية 1: قاصر مميز يبلغ من العمر 16 سنة كاملة، قام ببيع سيارة ورثها عن والده المتوفى دون الحصول على إذن مسبق من المحكمة الحسبية المختصة أو وليه الشرعي، لكي يشتري بثمنها بضاعة لتجارة خاصة يطمح في إنشائها. بعد إتمام البيع بشهرين، علم الولي الشرعي بالأمر وطالب فوراً ببطلان عقد البيع، في حين تمسك المشتري بالعقد محتجاً بأن الصبي قد بلغ السن القانوني الذي يسمح له بالتصرف في كسبه المالي وعمله (16 سنة). ما هو حكمك القضائي المدعم بالدليل الحكواتي؟",
+                    options: [
+                        "العقد صحيح تماماً لأن الصبي بلغ السن القانوني 16 سنة ويحق له بيع ممتلكاته لإدارة تجارته المستقلة.",
+                        "العقد باطل بطلاناً مطلقاً ومنعدم الأثر القانوني لأن الصبي لم يبلغ بعد سن الرشد القانوني 21 سنة وتصرفاته باطلة كلياً.",
+                        "العقد قابل للإبطال لمصلحة الصبي المميز وحده؛ لأن بيع السيارة من التصرفات الدائرة بين النفع والضرر، والرخصة القانونية الممنوحة لعمر 16 سنة تقتصر حصرياً على حق التصرف في (أجر عمله وكسبه الخاص الناشئ عن جهده الشخصي) وليس بيع الأصول الثابتة الموروثة كالسيارات والعقارات دون إذن المحكمة."
+                    ],
+                    correct: 2,
+                    why_correct: "أحسنت واعتليت منصة القضاء بحق! تصرفات الصبي المميز (من 7 إلى 21 سنة) الدائرة بين النفع والضرر تكون قابلة للإبطال لمصلحته. وحجة المشتري مردودة لأن رخصة الـ 16 سنة استثنائية ومحصورة بريع عمله وأجره الشخصي فقط، أما أمواله الموروثة فلا يجوز المساس بها أو بيعها إلا بإذن المحكمة الحسبية وإلا كان العقد مهدداً بالإبطال.",
+                    why_wrong: "خطأ في التكييف القانوني؛ فالبيع ليس صحيحاً لتجاوز حدود رخصة الأجر، وليس باطلاً بطلاناً مطلقاً لأن الصبي مميز ولديه الإدراك الأول، فالتصرف موقوف وقابل للإبطال وليس منعدماً."
+                },
+                {
+                    text: "قضية 2: قام أحد ملاك الأراضي الزراعية ببناء حائط خرساني ضخم ومرتفع يصل طوله إلى 6 أمتار على حدود أرضه الملاصقة تماماً لجار له يمتلك مستشفى استثمارياً خاصاً. وقد ثبت للقاضي يقيناً من تقرير الخبراء الهندسيين أن هذا المالك لم يستفد أي منفعة معمارية أو شخصية من وراء بناء هذا الحائط، بل تبين أن هدفه الحقيقي والوحيد كان حجب الضوء والشمس والهواء كلياً عن غرف العمليات والعناية المركزة بالمستشفى لإلحاق الضرر بجاره إثر خلافات شخصية سابقة. ما هو الحكم القانوني العادل في هذه الحالة؟",
+                    options: [
+                        "يرفض القاضي الدعوى تماماً لأن المالك يمارس حق الملكية المطلق والدستوري الممنوع تقييده على حدود أرضه الشخصية.",
+                        "يحكم القاضي بهدم وإزالة الحائط الخرساني فوراً على نفقة المالك وإلزامه بدفع تعويض مالي جابر للأضرار، استناداً لنص المادة 5 من القانون المدني (نظرية التعسف في استعمال الحق) لتوفر حالة (قصد محض الإضرار بالغير) دون أي منفعة للمالك.",
+                        "يأمر القاضي بإبقاء الحائط كما هو لمنع النزاع مع إلزام صاحب المستشفى بدفع ترضية مالية للجار لكي يتنازل عن عناده."
+                    ],
+                    correct: 1,
+                    why_correct: "حكمك يطابق روح القانون تماماً! تنص المادة 5 من القانون المدني على أن استعمال الحق يكون غير مشروع ويشكل تعسفاً إذا لم يكن من وراء استعماله سوى تحقيق (محض الإضرار بالغير)، وحيث إن الحائط لا يحقق منفعة للمالك ويضر بالمستشفى ضرراً جسيماً وجب الحكم بإزالته فوراً مع التعويض.",
+                    why_wrong: "مفهوم خاطئ؛ حق الملكية في القوانين الحديثة لم يعد حقاً مطلقاً يفعل به صاحبه ما يشاء لإيذاء الناس، بل هو حق مقيد بوظيفته الاجتماعية والآداب العامة وحظر الإضرار العمدي بالغير."
+                },
+                {
+                    text: "قضية 3: فُقد قبطان بحري مصري إثر غرق سفينة تجارية كان يقودها في عرض البحر الأبيض المتوسط نتيجة عاصفة ثلجية مدمرة. وبعد مرور شهرين فقط من تاريخ وقوع تلك الحادثة المؤسفة، قامت زوجته برفع دعوى قضائية أمام محكمة الأحوال الشخصية تطلب فيها الحكم بموت زوجها المفقود رسمياً لتتمكن من استخراج إعلام وراثة شرعي وتوزيع التركة المالية والزواج من شخص آخر بعد انقضاء عدتها. كيف يقضي القاضي المختص في هذه الدعوى؟",
+                    options: [
+                        "يرفض القاضي الدعوى ويأمر الزوجة بوجوب الانتظار لمدة أربع سنوات كاملة من تاريخ الفقد للقيام بالتحريات الأمنية المعتادة.",
+                        "يقضي القاضي بالحكم بموت المفقود فوراً في الدعوى؛ لأن الفقد وقع في ظروف استثنائية يغلب عليها الهلاك الحتمي (غرق سفينة)، حيث يجوز الحكم بوفاة المفقود في هذه الحالات بعد مرور 30 يوماً على الأقل من تاريخ الفقد بقرار قضائي أو وزاري.",
+                        "يحكم القاضي بوفاته بشرط تقديم تعهد مالي من الزوجة بريع أموالها إذا عاد زوجها حياً في المستقبل."
+                    ],
+                    correct: 1,
+                    why_correct: "تطبيق نموذجي ودقيق لأحكام المفقود! يفرق المشرع بين نوعين من الفقد: الفقد في ظروف عادية ويتطلب انتظار 4 سنوات، والفقد في ظروف مهلكة حتمية (كغرق سفينة أو سقوط طائرة أو عمليات حربية) وهنا يجوز الحكم بالوفاة بعد مضي 30 يوماً فقط لغلبت ظواهر الهلاك الحتمي.",
+                    why_wrong: "خطأ؛ مدة الأربع سنوات مقررة للأحوال العادية السلمية التي لا خطر فيها (كتاجر سافر وانقطعت أخبار تجارته ورسائله)، أما الكوارث البحرية والجوية فلها حكم الهلاك الحتمي السريع."
+                },
+                {
+                    text: "قضية 4: ترك سيارته لورشة ميكانيكي لكي يقوم بإصلاح عطل جسيم في المحرك، وبعد انتهاء العمل بالكامل ومطالبة الميكانيكي بأجره المتفق عليه قانوناً وهو 5000 جنيه، رفض صاحب السيارة السداد بحجة أنه يمر بضائقة مالية وسيقوم بالدفع لاحقاً، وحاول أخذ سيارته بالقوة. قام الميكانيكي بمنعه وحبس السيارة داخل ورشته مغلقاً الأبواب. فقام صاحب السيارة برفع دعوى يتهمه فيها باقتضاء حقه بيده بطريقة غير قانونية وسرقة حيازته. ما هو حكمك؟",
+                    options: [
+                        "يحكم القاضي بإدانة الميكانيكي لأن اقتضاء الحق باليد محظور تماماً في القانون دون استثناءات وعلينا اللجوء للمحاكم فقط.",
+                        "يحكم القاضي ببراءة الميكانيكي ومشروعية فعله؛ لأن القانون سمح استثناءً باقتضاء الحق باليد في حالتين حصرين هما الدفاع الشرعي و(حق الحبس) كحبس الميكانيكي للسيارة حتى يستوفي أجره وعمله الذي بذله فيها.",
+                        "يأمر القاضي بمصادرة السيارة وبيعها في المزاد لفض النزاع فوراً بين الطرفين."
+                    ],
+                    correct: 1,
+                    why_correct: "إجابة ممتازة! القانون يحظر اقتضاء الحق باليد منعاً للفوضى ولكنه وضع استثناءين واضحين: الدفاع الشرعي عن النفس والمال، وحق الحبس القانوني للعين لحين استيفاء الأجر المقابل كالميكانيكي أو الفندقي.",
+                    why_wrong: "خطأ؛ لم ينتبه هذا التحليل للاستثناءات الرسمية التي صاغها المشرع لحماية أصحاب الحرف والديون العينية المستحقة مباشرة."
+                },
+                {
+                    text: "قضية 5: أصدر رئيس الجمهورية قراراً بقانون في حالة ضرورة قصوى لظروف طارئة والبرلمان غائب، وبعد انعقاد مجلس النواب الجديد بـ 10 أيام تم عرض القرار عليه ولكن المجلس صوّت برفض هذا القانون ولم يقره. تمسك مواطن بالحقوق التي اكتسبها بناءً على هذا القانون خلال الـ 10 أيام السابقة، فما هو الوضع القانوني لتلك الآثار؟",
+                    options: [
+                        "تظل الآثار قائمة ومستمرة لأن القانون كان نافذاً وقت نشره وصنع مراكز قانونية مستقرة لا يمكن هدمها.",
+                        "يزول أثر هذا القرار بقانون بأثر رجعي من يوم صدوره كأن لم يكن لأنه رُفض ولم يُقر خلال الـ 15 يوماً من انعقاد المجلس، إلا إذا قرر البرلمان تسوية واعتماد الآثار السابقة عيناً بنص خاص.",
+                        "يتحول القانون تلقائياً إلى لائحة تنفيذية إدارية لتظل مطبقة على المعاملات المالية دون الجنائية."
+                    ],
+                    correct: 1,
+                    why_correct: "عبقري! المادة 156 من الدستور واضحة؛ إذا لم يُعرض القانون أو عُرض ورُفض زال أثره بأثر رجعي من يوم صدورها، والبرلمان وحده هو من يملك سلطة تسوية الآثار السابقة إذا ارتأى ذلك.",
+                    why_wrong: "خطأ؛ الرفض البرلماني يسقط القانون بأثر رجعي حتمي ولا يجعله مستمراً أبداً احتراما للوظيفة التشريعية الأساسية لنواب الشعب."
+                }
+            ],
+            mcq: [],
+            tf: [
+                {text: "القانون يهتم بالنوايا والظواهر الداخلية للإنسان.", options: ["صواب", "خطأ"], correct: 1, why_correct: "القانون يحكم السلوك الخارجي فقط؛ فالكره والحقد لا عقاب عليهما ما لم يتحولا لفعل مادي كضرب أو قتل.", why_wrong: "خطأ، القانون يهتم بالسلوك الخارجي الملموس وليس النوايا الكامنة."},
+                {text: "القاعدة القانونية 'عامة' حتى لو طُبقت على شخص واحد بصفته.", options: ["صواب", "خطأ"], correct: 0, why_correct: "العبرة بـ 'الصفة' (مثل رئيس الدولة) وليس بـ 'الذات'؛ فكل من يشغل هذا المنصب سيخضع للقاعدة.", why_wrong: "خطأ، القاعدة لا تفقد عموميتها طالما تخاطب الأشخاص بصفاتهم."},
+                {text: "يجوز للأفراد توقيع الجزاء بأنفسهم عند مخالفة القانون.", options: ["صواب", "خطأ"], correct: 1, why_correct: "الدولة هي الوحيدة صاحبة السيادة في توقيع الجزاء لضمان النظام؛ والاستثناء الوحيد هو حالات محدودة كالدفاع الشرعي.", why_wrong: "خطأ، الأصل هو حظر اقتضاء الحق باليد."},
+                {text: "الجزاء القانوني جزاء 'دنيوي' محسوس.", options: ["صواب", "خطأ"], correct: 0, why_correct: "لأنه يوقع حال حياة الشخص (في جسده أو ماله) بواسطة سلطات الدولة، بخلاف الجزاء الأخروي.", why_wrong: "خطأ، الجزاء القانوني دنيوي وليس أخروياً."},
+                {text: "الفعل الواحد قد يترتب عليه جزاء جنائي وجزاء مدني معاً.", options: ["صواب", "خطأ"], correct: 0, why_correct: "فمن يسرق يُسجن (جزاء جنائي) ويلتزم برد المسروقات أو التعويض (جزاء مدني).", why_wrong: "خطأ، يمكن الجمع بين الجزاءين في حالة تداخل الضرر العام والخاص."},
+                {text: "اللوائح التنفيذية تصدر من السلطة التشريعية (البرلمان).", options: ["صواب", "خطأ"], correct: 1, why_correct: "اللوائح تشريع 'فرعي' يصدر من السلطة التنفيذية (رئيس الوزراء أو الوزراء) لتنفيذ القوانين.", why_wrong: "خطأ، اللوائح تصدر عن السلطة التنفيذية."},
+                {text: "الدستور هو أعلى درجات التشريع ولا يجوز للقانون مخالفته.", options: ["صواب", "خطأ"], correct: 0, why_correct: "وفقاً لمبدأ تدرج القواعد؛ فالقاعدة الأدنى يجب أن تلتزم بالأعلى، والدستور هو البابا الكبير للقوانين.", why_wrong: "خطأ، لا يعلو الدستور شيء في هرم التشريع."},
+                {text: "يعمل بالقانون فور صدوره من مجلس النواب مباشرة.", options: ["صواب", "خطأ"], correct: 1, why_correct: "القانون لا يلزم الشعب إلا بعد 'نشره' في الجريدة الرسمية ومرور المهلة المحددة (عادة 30 يوماً).", why_wrong: "خطأ، النشر شرط للنفاذ."},
+                {text: "الإلغاء الضمني للقانون يحدث عند وجود تعارض بين قانون قديم وجديد.", options: ["صواب", "خطأ"], correct: 0, why_correct: "لأن القانون الجديد يعبر عن إرادة المشرع الأخيرة، فينسخ ما يخالفه من أحكام القانون القديم.", why_wrong: "خطأ، التعارض يؤدي للإلغاء الضمني."},
+                {text: "العرف الذي يبيح 'الأخذ بالثأر' هو عرف قانوني صحيح.", options: ["صواب", "خطأ"], correct: 1, why_correct: "يشترط في العرف ألا يخالف النظام العام والآداب؛ والثأر جريمة تخالف أسس الدولة القانونية.", why_wrong: "خطأ، العرف لا يجوز أن يخالف النظام العام."},
+                {text: "يُفترض علم الكافة بالعرف كما يُفترض علمهم بالتشريع.", options: ["صواب", "خطأ"], correct: 0, why_correct: "بمجرد استقرار العرف كقاعدة قانونية، لا يجوز لأحد الاعتذار بجهله، وعلى القاضي تطبيقه من تلقاء نفسه.", why_wrong: "خطأ، العلم بالعرف مفترض قانوناً."},
+                {text: "القانون التجاري يندرج تحت فروع القانون العام.", options: ["صواب", "خطأ"], correct: 1, why_correct: "القانون التجاري ينظم علاقات الأفراد (التجار) فيما بينهم، فهو من فروع القانون الخاص.", why_wrong: "خطأ، هو من القانون الخاص."},
+                {text: "القواعد الآمرة تحمي المصالح الأساسية للمجتمع ولا يجوز مخالفتها.", options: ["صواب", "خطأ"], correct: 0, why_correct: "لأنها تتعلق بالنظام العام (مثل قواعد الأهلية)، وأي اتفاق على مخالفتها يقع باطلاً.", why_wrong: "خطأ، القواعد الآمرة ملزمة ولا تجوز مخالفتها."},
+                {text: "القواعد المكملة ملزمة إذا لم يتفق الأفراد على ما يخالفها.", options: ["صواب", "خطأ"], correct: 0, why_correct: "قوتها الملزمة 'احتياطية'؛ فهي تطبق لسد الفراغ الذي تركه الأطراف في عقودهم.", why_wrong: "خطأ، القواعد المكملة ملزمة عند غياب الاتفاق."},
+                {text: "المحكمة الابتدائية هي أدنى محاكم القضاء المدني.", options: ["صواب", "خطأ"], correct: 1, why_correct: "المحكمة 'الجزئية' هي الأدنى، حيث تختص بالدعاوى البسيطة (أقل من 200 ألف جنيه).", why_wrong: "خطأ، الجزئية هي الأدنى."},
+                {text: "محكمة النقض هي درجة ثالثة من درجات التقاضي.", options: ["صواب", "خطأ"], correct: 1, why_correct: "النقض محكمة 'قانون' وليست محكمة 'موضوع'؛ فهي تراقب صحة تطبيق المحاكم للقانون فقط.", why_wrong: "خطأ، هي محكمة قانون لا موضوع."},
+                {text: "يطبق مبدأ 'شخصية القوانين' كاستثناء في مسائل الأحوال الشخصية.", options: ["صواب", "خطأ"], correct: 0, why_correct: "في الزواج والميراث، يتبع الشخص قانون جنسيته حتى لو كان مقيماً في الخارج.", why_wrong: "خطأ، هذا استثناء قانوني معروف."},
+                {text: "يجوز تطبيق قانون جنائي 'يُشدد' العقوبة بأثر رجعي.", options: ["صواب", "خطأ"], correct: 1, why_correct: "الدستور يمنع الرجعية في المواد الجنائية إلا إذا كان القانون 'أصلح' للمتهم (يخفف العقوبة).", why_wrong: "خطأ، لا رجعية في العقوبة المشددة."},
+                {text: "الحقوق اللصيقة بالشخصية (كالحق في الاسم) لا يجوز التصرف فيها.", options: ["صواب", "خطأ"], correct: 0, why_correct: "لأنها مرتبطة بوجود الإنسان وكرامته واستقرار المجتمع، فلا تباع ولا تشترى.", why_wrong: "خطأ، هي حقوق غير مالية ولا يجوز التصرف فيها."},
+                {text: "يعترف القانون للجنين (الحمل المستكن) بشخصية قانونية مقيدة.", options: ["صواب", "خطأ"], correct: 0, why_correct: "لحفظ حقوقه في الميراث والوصية، بشرط أن يولد حياً.", why_wrong: "خطأ، الشخصية تثبت له بالقدر اللازم لحقوقه."},
+                {text: "يُعتبر المفقود في ظروف يغلب فيها الهلاك ميتاً بعد سنة.", options: ["صواب", "خطأ"], correct: 1, why_correct: "في الظروف العادية، يحتاج الأمر لمرور 4 سنوات وتحريات، والقرار للقاضي.", why_wrong: "خطأ، المدة أقل من ذلك في الظروف المهلكة."}
+            ]
+        };
+
+        // New 40 MCQ questions
+        centralBank.mcq = [
+            {
+                text: "القاعدة القانونية هي قاعدة سلوك عامة ومجردة تحكم علاقات الأفراد في المجتمع على وجه:",
+                options: [
+                    "اختياري.",
+                    "ملزم.",
+                    "أخلاقي فقط.",
+                    "مؤقت."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) ملزم. القاعدة القانونية ملزمة ومقترنة بجزاء.",
+                why_wrong: "الإجابة غير صحيحة. القاعدة القانونية ملزمة بطبيعتها."
+            },
+            {
+                text: "يقصد بخاصية 'العمومية والتجريد' أن القاعدة القانونية:",
+                options: [
+                    "تخاطب شخصاً محدداً باسمه.",
+                    "تطبق على واقعة واحدة فقط.",
+                    "توجه خطابها لكل من تتوافر فيه شروط انطباقها.",
+                    "لا تطبق على رئيس الدولة."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) توجه خطابها لكل من تتوافر فيه شروط انطباقها.",
+                why_wrong: "الإجابة غير صحيحة. العمومية تعني التطبيق على كل من تتوافر فيه الشروط."
+            },
+            {
+                text: "يهتم القانون بصفة أساسية بـ:",
+                options: [
+                    "النوايا القلبية الصرفة.",
+                    "المشاعر والأحاسيس الداخلية.",
+                    "السلوك الخارجي للإنسان.",
+                    "الأفكار التي لم تخرج لحيز التنفيذ."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) السلوك الخارجي للإنسان.",
+                why_wrong: "الإجابة غير صحيحة. القانون يركز على السلوك الخارجي الملموس."
+            },
+            {
+                text: "الجزاء الذي يلحق الشخص في جسده مثل 'السجن' هو جزاء:",
+                options: [
+                    "مدني.",
+                    "جنائي.",
+                    "إداري.",
+                    "سياسي."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) جنائي.",
+                why_wrong: "الإجابة غير صحيحة. السجن جزء من الجزاء الجنائي."
+            },
+            {
+                text: "'بطلان العقد' لعدم مشروعية المحل أو السبب هو صورة من صور الجزاء:",
+                options: [
+                    "المدني.",
+                    "الجنائي.",
+                    "السياسي.",
+                    "التأديبي."
+                ],
+                correct: 0,
+                why_correct: "الإجابة الصحيحة: (أ) المدني.",
+                why_wrong: "الإجابة غير صحيحة. البطلان مدني."
+            },
+            {
+                text: "يتمثل الجزاء السياسي في حالة مخالفة الدستور في:",
+                options: [
+                    "الغرامة المالية.",
+                    "الحبس المشدد.",
+                    "سحب الثقة من الحكومة وعزلها.",
+                    "لفت النظر."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) سحب الثقة من الحكومة وعزلها.",
+                why_wrong: "الإجابة غير صحيحة. الجزاء السياسي يتعلق بآليات دستورية مثل سحب الثقة."
+            },
+            {
+                text: "أسمى وأعلى القواعد القانونية في الدولة هي:",
+                options: [
+                    "اللوائح.",
+                    "التشريع العادي.",
+                    "القانون الدستوري.",
+                    "العرف المهني."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) القانون الدستوري.",
+                why_wrong: "الإجابة غير صحيحة. الدستور أعلى مرتبة."
+            },
+            {
+                text: "المرحلة التي يوقع فيها رئيس الجمهورية على القانون ويأمر بتنفيذه هي:",
+                options: [
+                    "الاقتراح.",
+                    "الإصدار.",
+                    "النشر.",
+                    "المناقشة."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) الإصدار.",
+                why_wrong: "الإجابة غير صحيحة. التوقيع هو مرحلة الإصدار."
+            },
+            {
+                text: "يصبح القانون ملزماً للشعب ولا يجوز الاعتذار بجهله بعد:",
+                options: [
+                    "موافقة البرلمان مباشرة.",
+                    "توقيع رئيس الوزراء عليه.",
+                    "نشره في الجريدة الرسمية ومرور المهلة القانونية.",
+                    "إذاعته في القنوات الإخبارية."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) نشره في الجريدة الرسمية.",
+                why_wrong: "الإجابة غير صحيحة. النشر شرط أساسي للنفاذ."
+            },
+            {
+                text: "تصدر اللوائح التنفيذية (التي تحدد كيفية تنفيذ القوانين) من:",
+                options: [
+                    "مجلس النواب.",
+                    "رئيس مجلس الوزراء أو من يفوضه.",
+                    "المحكمة الدستورية العليا.",
+                    "وزير العدل فقط."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) رئيس مجلس الوزراء أو من يفوضه.",
+                why_wrong: "الإجابة غير صحيحة. اللوائح تنفيذية تصدر من السلطة التنفيذية."
+            },
+            {
+                text: "الركن المعنوي في العرف يقصد به:",
+                options: [
+                    "تكرار السلوك لسنوات طويلة.",
+                    "كتابة العرف في وثيقة رسمية.",
+                    "اعتقاد الناس بأن السلوك ملزم ويجب اتباعه.",
+                    "موافقة البرلمان على العادة."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) اعتقاد الناس بأن السلوك ملزم.",
+                why_wrong: "الإجابة غير صحيحة. الركن المعنوي هو الشعور بالإلزام."
+            },
+            {
+                text: "يُعد العرف باطلاً ولا يجوز اتباعه إذا كان:",
+                options: [
+                    "خاصاً بإقليم معين.",
+                    "خاصاً بطائفة التجار.",
+                    "مخالفاً للنظام العام والآداب (مثل الثأر).",
+                    "غير مكتوب."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) مخالفاً للنظام العام والآداب.",
+                why_wrong: "الإجابة غير صحيحة. العرف يجب ألا يخالف النظام العام."
+            },
+            {
+                text: "القانون الذي ينظم علاقات الدولة مع غيرها من الدول في حالة السلم والحرب هو:",
+                options: [
+                    "القانون الدولي العام.",
+                    "القانون الدستوري.",
+                    "القانون الإداري.",
+                    "القانون الدولي الخاص."
+                ],
+                correct: 0,
+                why_correct: "الإجابة الصحيحة: (أ) القانون الدولي العام.",
+                why_wrong: "الإجابة غير صحيحة. هذا هو القانون الدولي العام."
+            },
+            {
+                text: "القانون المدني يُعتبر الفرع الأساسي للقانون:",
+                options: [
+                    "العام الخارجي.",
+                    "العام الداخلي.",
+                    "الخاص.",
+                    "الجنائي."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) الخاص.",
+                why_wrong: "الإجابة غير صحيحة. القانون المدني من فروع القانون الخاص."
+            },
+            {
+                text: "القواعد التي لا يجوز للأفراد الاتفاق على مخالفتها مطلقاً هي القواعد:",
+                options: [
+                    "المكملة.",
+                    "الآمرة.",
+                    "المفسرة.",
+                    "الاتفاقية."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) الآمرة.",
+                why_wrong: "الإجابة غير صحيحة. القواعد الآمرة لا يجوز مخالفتها."
+            },
+            {
+                text: "تُعتبر القواعد التي تنظم سن الرشد من القواعد:",
+                options: [
+                    "الآمرة.",
+                    "المكملة.",
+                    "غير الملزمة.",
+                    "اللائحية."
+                ],
+                correct: 0,
+                why_correct: "الإجابة الصحيحة: (أ) الآمرة.",
+                why_wrong: "الإجابة غير صحيحة. قواعد الأهلية آ مرة."
+            },
+            {
+                text: "يجوز للأفراد الاتفاق على مخالفة القاعدة 'المكملة' وفي هذه الحالة تكون العبرة بـ:",
+                options: [
+                    "ما قرره المشرع.",
+                    "اتفاق الأفراد فيما بينهم.",
+                    "حكم القاضي فقط.",
+                    "رأي النيابة العامة."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) اتفاق الأفراد.",
+                why_wrong: "الإجابة غير صحيحة. القواعد المكملة تطبق عند غياب الاتفاق."
+            },
+            {
+                text: "تختص المحكمة الجزئية بالفصل في الدعاوى المدنية التي لا تزيد قيمتها عن:",
+                options: [
+                    "100 ألف جنيه.",
+                    "200 ألف جنيه.",
+                    "500 ألف جنيه.",
+                    "مليون جنيه."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) 200 ألف جنيه.",
+                why_wrong: "الإجابة غير صحيحة. الحد القيمي للجزئية 200 ألف جنيه."
+            },
+            {
+                text: "محكمة النقض وظيفتها الأساسية هي:",
+                options: [
+                    "الفصل في وقائع الدعوى من جديد.",
+                    "مراقبة مدى تطبيق المحاكم للقانون تطبيقاً صحيحاً.",
+                    "سماع الشهود.",
+                    "نظر الطعون في المخالفات المرورية فقط."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) مراقبة مدى تطبيق المحاكم للقانون.",
+                why_wrong: "الإجابة غير صحيحة. النقض محكمة قانون."
+            },
+            {
+                text: "مبدأ 'إقليمية القوانين' يعني سريان قانون الدولة على:",
+                options: [
+                    "مواطنيها فقط داخل وخارج البلاد.",
+                    "جميع الأشخاص القاطنين على أرضها (وطنيين أو أجانب).",
+                    "الأجانب فقط.",
+                    "السفارات والقنصليات فقط."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) جميع الأشخاص القاطنين على أرضها.",
+                why_wrong: "الإجابة غير صحيحة. القوانين إقليمية."
+            },
+            {
+                text: "يُطبق القانون الجنائي 'الأصلح للمتهم' بـ:",
+                options: [
+                    "أثر فوري فقط.",
+                    "أثر رجعي (على الماضي).",
+                    "أثر مستقبلي.",
+                    "لا يطبق أبداً."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) أثر رجعي.",
+                why_wrong: "الإجابة غير صحيحة. القانون الأصلح يطبق بأثر رجعي."
+            },
+            {
+                text: "إذا صدر قانون جديد 'يخفض' سن الرشد، فإن ناقص الأهلية في القانون القديم:",
+                options: [
+                    "يظل ناقص أهلية.",
+                    "يصبح كامل الأهلية فوراً طالما بلغ السن الجديد.",
+                    "يحتاج لحكم محكمة.",
+                    "يعود صبياً غير مميز."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) يصبح كامل الأهلية فوراً.",
+                why_wrong: "الإجابة غير صحيحة. القانون الجديد الأفضل يطبق فوراً."
+            },
+            {
+                text: "تبدأ الشخصية القانونية للإنسان بـ:",
+                options: [
+                    "الحمل.",
+                    "تمام الولادة وانفصاله حياً.",
+                    "بلوغ 7 سنوات.",
+                    "استخراج شهادة الميلاد."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) تمام الولادة حياً.",
+                why_wrong: "الإجابة غير صحيحة. الشخصية تبدأ بالولادة الحية."
+            },
+            {
+                text: "يُعتبر المفقود في حالة غرق سفينة أو سقوط طائرة في حكم الميت بعد مضي:",
+                options: [
+                    "4 سنوات.",
+                    "سنة واحدة.",
+                    "30 يوماً من تاريخ الفقد بقرار رئيس الوزراء.",
+                    "15 يوماً."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) 30 يوماً.",
+                why_wrong: "الإجابة غير صحيحة. في الظروف المهلكة 30 يوماً."
+            },
+            {
+                text: "الحقوق اللصيقة بالشخصية (مثل الحق في سلامة الجسد والاسم) تتميز بـ:",
+                options: [
+                    "قابليتها للبيع والشراء.",
+                    "عدم قابليتها للتصرف أو التقادم.",
+                    "سقوطها بعدم الاستعمال لمدة 15 سنة.",
+                    "انتقالها للورثة بالبيع."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) عدم قابليتها للتصرف.",
+                why_wrong: "الإجابة غير صحيحة. حقوق شخصية غير قابلة للتصرف."
+            },
+            {
+                text: "أهلية 'الوجوب' تثبت للإنسان:",
+                options: [
+                    "عند بلوغه 21 سنة.",
+                    "عند بلوغه 7 سنوات.",
+                    "منذ الميلاد وحتى الوفاة.",
+                    "عند التمييز فقط."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) منذ الميلاد وحتى الوفاة.",
+                why_wrong: "الإجابة غير صحيحة. أهلية الوجوب من الميلاد."
+            },
+            {
+                text: "الصبي الذي لم يبلغ سن السابعة يسمى 'صبياً غير مميز' وحكم تصرفاته:",
+                options: [
+                    "صحيحة إن كانت نافعة.",
+                    "قابلة للإبطال.",
+                    "باطلة بطلاناً مطلقاً أياً كان نوعها.",
+                    "متوقفة على إجازة الولي."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) باطلة بطلاناً مطلقاً.",
+                why_wrong: "الإجابة غير صحيحة. منعدم الأهلية تماماً."
+            },
+            {
+                text: "تبدأ مرحلة 'الصبي المميز' (ناقص الأهلية) من سن:",
+                options: [
+                    "الميلاد.",
+                    "7 سنوات حتى أقل من 21 سنة.",
+                    "18 سنة.",
+                    "21 سنة."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) 7 سنوات حتى 21 سنة.",
+                why_wrong: "الإجابة غير صحيحة. الصبي المميز من 7 إلى 21."
+            },
+            {
+                text: "تصرفات الصبي المميز 'النافعة نفعاً محضاً' (مثل قبول هبة) تكون:",
+                options: [
+                    "باطلة.",
+                    "صحيحة.",
+                    "قابلة للإبطال.",
+                    "موقوفة."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) صحيحة.",
+                why_wrong: "الإجابة غير صحيحة. النافعة محضاً صحيحة."
+            },
+            {
+                text: "تصرفات الصبي المميز 'الدائرة بين النفع والضرر' (مثل البيع والشراء) تكون:",
+                options: [
+                    "باطلة بطلاناً مطلقاً.",
+                    "صحيحة دائماً.",
+                    "قابلة للإبطال لمصلحة القاصر.",
+                    "غير موجودة قانوناً."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) قابلة للإبطال.",
+                why_wrong: "الإجابة غير صحيحة. قابلة للإبطال لمصلحة القاصر."
+            },
+            {
+                text: "المجنون والمعتوه يأخذان حكم:",
+                options: [
+                    "الصبي المميز.",
+                    "الصبي غير المميز (تصرفاتهما باطلة بطلاناً مطلقاً).",
+                    "كامل الأهلية.",
+                    "السفيه."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) الصبي غير المميز.",
+                why_wrong: "الإجابة غير صحيحة. يعدمان الأهلية."
+            },
+            {
+                text: "السفيه وذو الغفلة بعد الحجر عليهما يأخذان حكم:",
+                options: [
+                    "عديم الأهلية.",
+                    "ناقص الأهلية (تصرفاتهما قابلة للإبطال).",
+                    "كامل الأهلية.",
+                    "الشخص المعنوي."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) ناقص الأهلية.",
+                why_wrong: "الإجابة غير صحيحة. ناقص الأهلية."
+            },
+            {
+                text: "يُعتبر 'الحكم بعقوبة جنائية بالسجن' مانعاً من موانع الأهلية:",
+                options: [
+                    "المادية.",
+                    "القانونية.",
+                    "الصحية.",
+                    "الطبيعية."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) القانونية.",
+                why_wrong: "الإجابة غير صحيحة. مانع قانوني."
+            },
+            {
+                text: "يُعرف 'العقار بطبيعته' بأنه كل شيء:",
+                options: [
+                    "يمكن نقله دون تلف.",
+                    "ثابت في حيزه ولا يمكن نقله بغير تلف (مثل الأرض).",
+                    "يستهلك بمجرد الاستعمال.",
+                    "ليس له صاحب."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) ثابت في حيزه.",
+                why_wrong: "الإجابة غير صحيحة. العقار ثابت."
+            },
+            {
+                text: "الحق العيني الذي يخول صاحبه كافة السلطات (استعمال، استغلال، تصرف) هو:",
+                options: [
+                    "حق الانتفاع.",
+                    "حق الارتفاق.",
+                    "حق الملكية.",
+                    "الرهن الرسمي."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) حق الملكية.",
+                why_wrong: "الإجابة غير صحيحة. الملكية هي الحق الكامل."
+            },
+            {
+                text: "الرهن الرسمي هو حق عيني تبعي يرد على:",
+                options: [
+                    "المنقولات فقط.",
+                    "العقارات فقط بمقتضى عقد رسمي.",
+                    "الديون فقط.",
+                    "السيارات فقط."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) العقارات فقط.",
+                why_wrong: "الإجابة غير صحيحة. الرهن الرسمي على العقارات."
+            },
+            {
+                text: "تستهلك الأشياء 'القابلة للاستهلاك' (مثل الطعام والوقود) بمجرد:",
+                options: [
+                    "مرور الزمن عليها.",
+                    "الاستعمال لمرة واحدة.",
+                    "بيعها للغير.",
+                    "تسجيلها في الشهر العقاري."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) الاستعمال لمرة واحدة.",
+                why_wrong: "الإجابة غير صحيحة. تستهلك بالاستعمال."
+            },
+            {
+                text: "تنتقل الملكية في 'الأشياء القيمية' (المعينة بالذات مثل لوحة فنية محددة) بـ:",
+                options: [
+                    "الإفراز.",
+                    "التسليم الفعلي فقط.",
+                    "مجرد الاتفاق (العقد).",
+                    "التقادم الطويل."
+                ],
+                correct: 2,
+                why_correct: "الإجابة الصحيحة: (ج) مجرد الاتفاق.",
+                why_wrong: "الإجابة غير صحيحة. بالاتفاق للأشياء المعينة."
+            },
+            {
+                text: "يُعتبر الشخص 'متعسفاً' في استعمال حقه إذا قصد به:",
+                options: [
+                    "تحقيق مصلحة مشروعة.",
+                    "الإضرار بالغير فقط.",
+                    "زيادة ثروته بطريقة قانونية.",
+                    "الدفاع عن نفسه."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) الإضرار بالغير فقط.",
+                why_wrong: "الإجابة غير صحيحة. التعسف هو قصد الإضرار."
+            },
+            {
+                text: "العقد الذي يضع له المشرع اسماً خاصاً وينظم قواعده (مثل البيع والإيجار) يسمى:",
+                options: [
+                    "عقداً غير مسمى.",
+                    "عقداً مسمى.",
+                    "عقداً شكلياً.",
+                    "إرادة منفردة."
+                ],
+                correct: 1,
+                why_correct: "الإجابة الصحيحة: (ب) عقداً مسمى.",
+                why_wrong: "الإجابة غير صحيحة. عقود مسماة."
+            }
+        ];
+
+        const runtime = {
+            cases: { idx: 0, arr: centralBank.cases, pref: 'cases', r: 0, w: 0 },
+            mcq: { idx: 0, arr: centralBank.mcq, pref: 'mcq', r: 0, w: 0 },
+            tf: { idx: 0, arr: centralBank.tf, pref: 'tf', r: 0, w: 0 }
+        };
+
+        function initEngine(type) {
+            runtime[type].idx = 0;
+            runtime[type].r = 0;
+            runtime[type].w = 0;
+            refreshScores(type);
+            displayQuestion(type);
+        }
+
+        function refreshScores(type) {
+            const rt = runtime[type];
+            document.getElementById(`${rt.pref}-score-correct`).textContent = rt.r;
+            document.getElementById(`${rt.pref}-score-wrong`).textContent = rt.w;
+        }
+
+        function displayQuestion(type) {
+            const rt = runtime[type];
+            const activeQuestion = rt.arr[rt.idx];
+            
+            document.getElementById(`${rt.pref}-progress`).textContent = `الترتيب: ${rt.idx + 1} من ${rt.arr.length}`;
+            document.getElementById(`${rt.pref}-text`).textContent = activeQuestion.text;
+            
+            const optionsBox = document.getElementById(`${rt.pref}-options`);
+            optionsBox.innerHTML = '';
+            
+            const feedbackBox = document.getElementById(`${rt.pref}-feedback`);
+            feedbackBox.className = 'explanation-panel';
+            feedbackBox.style.display = 'none';
+
+            activeQuestion.options.forEach((choice, index) => {
+                const button = document.createElement('button');
+                button.className = 'choice-item';
+                button.textContent = choice;
+                button.onclick = () => verifyChoice(type, index, button);
+                optionsBox.appendChild(button);
+            });
+        }
+
+        function verifyChoice(type, chosen, btnElement) {
+            const rt = runtime[type];
+            const activeQuestion = rt.arr[rt.idx];
+            const optionsBox = document.getElementById(`${rt.pref}-options`);
+            const feedbackBox = document.getElementById(`${rt.pref}-feedback`);
+
+            if (Array.from(optionsBox.children)[0].disabled) return;
+            Array.from(optionsBox.children).forEach(b => b.disabled = true);
+
+            if (chosen === activeQuestion.correct) {
+                btnElement.classList.add('correct-choice');
+                feedbackBox.innerHTML = `🎯 <strong>تحليل صائب وعلمي! التعليل المستفيض:</strong> <br> ${activeQuestion.why_correct}`;
+                feedbackBox.className = 'explanation-panel correct';
+                rt.r++;
+            } else {
+                btnElement.classList.add('wrong-choice');
+                Array.from(optionsBox.children)[activeQuestion.correct].classList.add('correct-choice');
+                feedbackBox.innerHTML = `❌ <strong>تحليل غير دقيق قانوناً! التصويب والتعليق:</strong> <br> ${activeQuestion.why_wrong}`;
+                feedbackBox.className = 'explanation-panel wrong';
+                rt.w++;
+            }
+            refreshScores(type);
+        }
+
+        function stepEngine(type) {
+            const rt = runtime[type];
+            rt.idx++;
+            if (rt.idx >= rt.arr.length) {
+                alert(`إشعار المنصة: أكملت كافة بنود ومسائل هذا المسار التقييمي بنجاح، رصيدك النهائي هو ${rt.r} إجابة صحيحة.`);
+                rt.idx = 0;
+                rt.r = 0;
+                rt.w = 0;
+                refreshScores(type);
+            }
+            displayQuestion(type);
+        }
+
+        window.onload = () => {
+            initEngine('cases');
+        };
+    </script>
+
+    <script>
+        function showBelbolSecret() {
+            const popup = document.createElement("div");
+            popup.className = "secret-popup";
+            popup.innerHTML = `
+                <div class="secret-box">
+                    <h2>🔥 سر بلبل العظيم 🔥</h2>
+                    <div class="phone">01229288609</div>
+                    <p>
+                        🎉 مبروك لقد اكتشفت سرا عظيما 🎉
+                        <br><br>
+                        ذاكر يا أهبل وخش الامتحان 😂📚
+                    </p>
+                    <br>
+                    <button class="control-btn" onclick="this.closest('.secret-popup').remove()">
+                        تمام 😂
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(popup);
+        }
+    </script>
+</body>
+</html>
